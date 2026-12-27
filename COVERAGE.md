@@ -130,7 +130,7 @@ Each row gives the claims in short form, not in the words of the paper. Numbered
 | Claim | Lean | Status | Remark |
 |---|---|---|---|
 | Descriptive premises do not close the gap for δ(*p*) unless they entail □*p* or entail □¬*p*. | [`gap_closed_iff`](AxiologicalLogic/Incompleteness.lean#L419) | proved |  |
-| The other formal claims of the abstract and of Chapter 1 are numbered statements: 2.20, 3.1, 3.13(2), 3.16, 3.17, 4.12, 5.2, 5.6, 5.22 and 5.27. | – | proved | That no proposition is neutral holds for the expressible propositions, as Section 3.1 says. |
+| The other formal claims of the abstract and of Chapter 1 are numbered statements: 2.12, 2.20, 3.1, 3.13, 3.16, 3.17, 4.12, 5.2, 5.5, 5.10, 5.12, 5.18, 5.22 and 5.27. | – | proved | That no proposition is neutral holds for the expressible propositions, as Section 3.1 says. |
 
 ### 2.1 Syntax and models
 

@@ -9,7 +9,7 @@ This repository contains the paper *Axiological Logic* by Rafał Dzierwa and a f
 | [`COVERAGE.md`](COVERAGE.md) | what is proved, under which name and under which hypotheses |
 | [`AxiologicalLogic/`](AxiologicalLogic) | the Lean code |
 
-**Abstract of the paper.** This paper develops a formal framework for value simpliciter: goodness, evil and neutrality apart from obligation. Axiological logic extends modal logic S5 with operators for good, evil and neutral. In its intended models no proposition is neutral, and the good propositions are the truths of a single ideal. Given the monotonicity of value, this structure amounts to two conditions: goods do not conflict, and whatever conflicts with no good is itself good. The logic is strongly complete for these models. Yet even a complete description of the facts does not prove of any contingent descriptive proposition that it is good. Our main thesis is that this gap between facts and values is epistemic and not metaphysical. The thesis rests on the conjecture that one order of values is genuine and necessary. A gap of the same kind returns at every level when we evaluate the choice between valuations; but whatever a choice makes good rests on conditionals that are good whichever choice is made. As with truth, no consistent theory with S5 and some arithmetic can define the goodness of all its own sentences if necessity implies goodness and no proposition is good together with its negation.
+**Abstract of the paper.** This paper develops a formal framework for value simpliciter: goodness, evil and neutrality apart from obligation. Axiological logic extends modal logic S5 with operators for good, evil and neutral. In its intended models no proposition is neutral, and the good propositions are the truths of a single ideal. Given the monotonicity of value, this structure amounts to two conditions: goods do not conflict, and whatever conflicts with no good is itself good. The logic is strongly complete for these models. Yet even a complete description of the facts does not prove of any contingent descriptive proposition that it is good. Our main thesis is that this gap between facts and values is epistemic and not metaphysical. The thesis rests on the conjecture that one order of values is genuine and necessary. A gap of the same kind returns at every level when we evaluate the choice between valuations; but whatever a choice makes good rests on conditionals that are good whichever choice is made. As with truth, no consistent theory with S5, some arithmetic and the replacement of provably equivalent formulas can define the goodness of all its own sentences if necessity implies goodness and no proposition is good together with its negation.
 
 ## What is proved
 
@@ -35,7 +35,9 @@ lake build                # compiles the 24 modules and checks every proof
 lake env lean Audit.lean  # lists the axioms that are used, and fails if there are others than the three
 ```
 
-Without the third line, `lake build` compiles the necessary part of Mathlib from its source, which takes much longer.
+Without the third line, `lake build` compiles the necessary part of Mathlib from its source, which takes much longer. GitHub repeats the last three steps after every change of this repository ([results](https://github.com/756cs2ck79-max/axiological-logic-lean/actions)).
+
+`lake check --paranoid` checks the proofs again without trusting this build. It needs Linux and the program `bubblewrap`. It builds and exports the project in a sandbox and passes all proofs, with everything that they import from Mathlib, to Lean's kernel and to four independent checkers that come with Lean: `lean4lean`, `nanoda`, `con-leche` and `con-ron`. On 27 December 2026 all of them accepted every declaration. This took about 20 minutes on a computer with four cores.
 
 ## Files
 

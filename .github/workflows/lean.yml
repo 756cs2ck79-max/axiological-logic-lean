@@ -15,11 +15,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-      # downloads the compiled Mathlib and checks every proof
+      # downloads the compiled Mathlib and checks every proof; the disk of the machine is too small for a second
+      # copy of Mathlib in GitHub's own cache
       - uses: leanprover/lean-action@v1
         with:
           build: true
           test: false
           lint: false
+          use-github-cache: false
       - name: List the axioms and fail if there are others than the three standard ones
         run: lake env lean Audit.lean
