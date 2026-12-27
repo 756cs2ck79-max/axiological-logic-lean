@@ -37,7 +37,7 @@ lake env lean Audit.lean  # lists the axioms that are used, and fails if there a
 
 Without the third line, `lake build` compiles the necessary part of Mathlib from its source, which takes much longer. GitHub repeats the last three steps after every change of this repository ([results](https://github.com/756cs2ck79-max/axiological-logic-lean/actions)).
 
-`lake check --paranoid` checks the proofs again without trusting this build. It needs Linux and the program `bubblewrap`. It builds and exports the project in a sandbox and passes all proofs, with everything that they import from Mathlib, to Lean's kernel and to four independent checkers that come with Lean: `lean4lean`, `nanoda`, `con-leche` and `con-ron`. On 27 December 2026 all of them accepted every declaration. This took about 20 minutes on a computer with four cores.
+`lake check --paranoid` checks the proofs again without trusting this build. It needs Linux and the program `bubblewrap`. It builds and exports the project in a sandbox and passes all proofs, with everything that they import from Mathlib, to Lean's kernel and to four external checkers that come with Lean: `lean4lean`, `nanoda`, `con-leche` and `con-ron`. On 27 December 2026 all of them accepted every declaration. This took about 20 minutes on a computer with four cores.
 
 ## Files
 
