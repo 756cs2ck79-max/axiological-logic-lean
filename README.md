@@ -8,6 +8,7 @@ This repository contains the paper *Axiological Logic* by Rafał Dzierwa and a f
 | [`Statements-side-by-side.pdf`](Statements-side-by-side.pdf) | every numbered item of the paper next to its Lean statement |
 | [`COVERAGE.md`](COVERAGE.md) | what is proved, under which name and under which hypotheses |
 | [`AxiologicalLogic/`](AxiologicalLogic) | the Lean code |
+| [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) | the licence of the Lean code; it does not cover the paper |
 
 **Abstract of the paper.** This paper develops a formal framework for value simpliciter: goodness, evil and neutrality apart from obligation. Axiological logic extends modal logic S5 with operators for good, evil and neutral. In its intended models no proposition is neutral, and the good propositions are the truths of a single ideal. Given the monotonicity of value, this structure amounts to two conditions: goods do not conflict, and whatever conflicts with no good is itself good. The logic is strongly complete for these models. Yet even a complete description of the facts does not prove of any contingent descriptive proposition that it is good. Our main thesis is that this gap between facts and values is epistemic and not metaphysical. The thesis rests on the conjecture that one order of values is genuine and necessary. A gap of the same kind returns at every level when we evaluate the choice between valuations; but whatever a choice makes good rests on conditionals that are good whichever choice is made. As with truth, no consistent theory with S5, some arithmetic and the replacement of provably equivalent formulas can define the goodness of all its own sentences if necessity implies goodness and no proposition is good together with its negation.
 
@@ -99,3 +100,9 @@ theorem theorem_3_10 (h : M.MV) (hφ : M ⊨ □φ) (hψ : M ⊨ □ψ) : M.val 
 ```
 
 The hypotheses are named `h`, `hφ` and `hψ`: *M* satisfies (MV), and □φ and □ψ hold in *M*. After the colon stands the conclusion. After `:=` stands the proof: Theorem 3.9, applied twice, gives the two inequalities, and `le_antisymm` joins them to an equation.
+
+## Licence
+
+The Lean code is released under the [Apache License 2.0](LICENSE). This covers the files that end in `.lean` and the project files (`lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `.github/`). Whoever passes on work that is based on the code has to include the text of [`NOTICE`](NOTICE), which names the paper and its author.
+
+The licence does not cover the paper (`Axiological-Logic.pdf`) or the documents that quote it (`Statements-side-by-side.pdf`, `COVERAGE.md` and this file). They can be read here, but they are not released for reuse.
